@@ -63,6 +63,11 @@ class BookmarkBundleSerializer(serializers.ModelSerializer):
 
 
 class BookmarkSerializer(serializers.ModelSerializer):
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        data["tag_names"] = [tag for tag in data["tag_names"] if tag.isascii()]
+        return data
+
     class Meta:
         model = Bookmark
         fields = [
